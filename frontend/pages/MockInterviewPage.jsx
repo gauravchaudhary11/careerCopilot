@@ -8,4 +8,5 @@ export default function MockInterviewPage(p) {
       {final && <div className="final-interview"><span>INTERVIEW COMPLETE</span><strong>{final.score}<small>/100</small></strong><p>{final.feedback}</p><button className="primary" onClick={onNew}>Start a new interview</button></div>}
     </>}
   </div>;
+  /*hello*/
 }
