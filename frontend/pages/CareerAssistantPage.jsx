@@ -1,0 +1,4 @@
+import React from 'react';
+export default function CareerAssistantPage({ messages, chat, setChat, busy, onSend }) {
+  return <><div className="chat-box">{messages.length === 0 ? <div className="empty-chat"><span>✳</span><strong>What’s on your mind?</strong><small>Ask about resumes, interviews, or career planning.</small><div className="suggestions"><button onClick={() => setChat('How can I improve my resume?')}>Improve my resume</button><button onClick={() => setChat('Help me prepare for an interview')}>Interview prep</button></div></div> : messages.map((m, i) => <div className="chat-msg" key={i}><div className="you-msg">{m.q}</div><div className="bot-msg">✳ &nbsp;{m.a}</div></div>)}</div><div className="chat-entry"><input value={chat} onChange={e => setChat(e.target.value)} onKeyDown={e => e.key === 'Enter' && onSend()} placeholder="Ask a career question…" /><button disabled={busy} onClick={onSend}>↑</button></div></>;
+}
